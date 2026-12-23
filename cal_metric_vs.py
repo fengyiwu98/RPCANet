@@ -93,16 +93,14 @@ class MedicalEvaluation:
         self.f1 = AverageMeter()
         self.acc = AverageMeter()
         self.sen = AverageMeter()
-        self.spe = AverageMeter()
         self.pre = AverageMeter()
         self.iou = AverageMeter()
 
-    def _metrics_update(self, auc, f1, acc, sen, spe, pre, iou):
+    def _metrics_update(self, auc, f1, acc, sen, pre, iou):
         self.auc.update(auc)
         self.f1.update(f1)
         self.acc.update(acc)
         self.sen.update(sen)
-        self.spe.update(spe)
         self.pre.update(pre)
         self.iou.update(iou)
 
@@ -112,7 +110,6 @@ class MedicalEvaluation:
             "F1": self.f1.average,
             "Acc": self.acc.average,
             "Sen": self.sen.average,
-            "Spe": self.spe.average,
             "Pre": self.pre.average,
             "IOU": self.iou.average
         }
@@ -130,13 +127,12 @@ class MedicalEvaluation:
         for i in range(dataset.__len__()):
             rstImg, mask = dataset.__getitem__(i)
             metrics = get_metrics(rstImg, mask, thre)
-            self._metrics_update(metrics['AUC'], metrics['F1'], metrics['Acc'], metrics['Sen'], metrics['Spe'],
+            self._metrics_update(metrics['AUC'], metrics['F1'], metrics['Acc'], metrics['Sen'],
                                  metrics['Pre'], metrics['IOU'])
-            print('AUC {:.4f} F1 {:.4f} Acc {:.4f}  Sen {:.4f} Spe {:.4f} Pre {:.4f} IOU {:.4f}'.format(metrics['AUC'],
+            print('AUC {:.4f} F1 {:.4f} Acc {:.4f}  Sen {:.4f} Pre {:.4f} IOU {:.4f}'.format(metrics['AUC'],
                                                                                                         metrics['F1'],
                                                                                                         metrics['Acc'],
                                                                                                         metrics['Sen'],
-                                                                                                        metrics['Spe'],
                                                                                                         metrics['Pre'],
                                                                                                         metrics['IOU']))
 

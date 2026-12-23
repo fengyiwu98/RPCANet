@@ -352,7 +352,6 @@ def get_metrics(predict, target, threshold=0.5):
     f1 = f1_score(target_flat, predict_b.flatten(), zero_division=1)
     acc = accuracy_score(target_flat, predict_b.flatten())
     sen = recall_score(target_flat, predict_b.flatten(), zero_division=1)
-    spe = precision_score(target_flat, predict_b.flatten(), zero_division=1)
     pre = precision_score(target_flat, predict_b.flatten(), zero_division=1)
     iou = jaccard_score(target_flat, predict_b.flatten(), zero_division=1)
 
@@ -361,7 +360,6 @@ def get_metrics(predict, target, threshold=0.5):
         'F1': f1,
         'Acc': acc,
         'Sen': sen,
-        'Spe': spe,
         'Pre': pre,
         'IOU': iou
     }

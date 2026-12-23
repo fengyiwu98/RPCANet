@@ -2,9 +2,9 @@
 
 This repository is the implementation of RPCANet and RPCANet++ 
 
-[2025] **RPCANet++**: Deep Interpretable Robust PCA for Sparse Object Segmentation.
+[2026] **RPCANet++**: Deep Interpretable Robust PCA for Sparse Object Segmentation.
 
-[![](https://img.shields.io/badge/Link-Paper-blue)](http://arxiv.org/abs/2508.04190) [![](https://img.shields.io/badge/Code-PyTorch-orange)](https://github.com/fengyiwu98/RPCANet) [![](https://img.shields.io/badge/Webpage-RPCANet++-green)](https://fengyiwu98.github.io/rpcanetx/) [![](https://img.shields.io/badge/🤗_HuggingFace-Project-yellow)](https://huggingface.co/fengyiwu/RPCANet) 
+[![](https://img.shields.io/badge/Link-IEEE-blue)](https://ieeexplore.ieee.org/document/11537388/) [![](https://img.shields.io/badge/Link-arXiv-b31b1b)](https://arxiv.org/abs/2508.04190) [![](https://img.shields.io/badge/Code-PyTorch-orange)](https://github.com/fengyiwu98/RPCANet) [![](https://img.shields.io/badge/Webpage-RPCANet++-green)](https://fengyiwu98.github.io/rpcanetx/) [![](https://img.shields.io/badge/🤗_HuggingFace-Project-yellow)](https://huggingface.co/fengyiwu/RPCANet) 
 > **Authors:** Fengyi Wu, Yimian Dai, Tianfang Zhang, Yixuan Ding, Jian Yang, Ming-Ming Cheng, and Zhenming Peng. 
 
 [2024] **RPCANet**: Deep Unfolding RPCA Based Infrared Small Target Detection.
@@ -14,16 +14,26 @@ This repository is the implementation of RPCANet and RPCANet++
 
 
 
-- [Overview](#overview)
-    - [Overall Pipeline](#-overall-pipeline)
-    - [Comparison of RPCANet++ and RPCANet](#-comparison-of-rpcanet++-and-rpcanet)
-- [Get It Started](#get-it-started)
+- [RPCANet++ and RPCANet](#rpcanet-and-rpcanet)
+  - [Overview](#overview)
+    - [Overall Pipeline](#overall-pipeline)
+    - [Comparison of RPCANet++ and RPCANet](#comparison-of-rpcanet-and-rpcanet)
+  - [Get It Started](#get-it-started)
     - [Requirements](#requirements)
     - [Datasets](#datasets)
     - [Training](#training)
     - [Testing](#testing)
-    - [Interpretable Model Verification Toolkit: dulrs](#interpretable-model-verification-toolkit)
-- [Results and Training Weights](#-results-and-training-weights)
+    - [Interpretable Model Verification Toolkit](#interpretable-model-verification-toolkit)
+  - [Results and Training Weights](#results-and-training-weights)
+    - [Visualization Results](#visualization-results)
+      - [ISTD Task](#istd-task)
+      - [VS Task](#vs-task)
+      - [DD Task](#dd-task)
+    - [Numerical Results](#numerical-results)
+      - [ISTD Task](#istd-task-1)
+      - [VS Task](#vs-task-1)
+      - [DD Task](#dd-task-1)
+  - [Citation](#citation)
 
 
 ## Overview
@@ -239,7 +249,7 @@ Please refer to `dulrs_example.py` or `README.md` in the package for more detail
           
 | **Methods** | **DRIVE** |  |  |  |  |  | **STARE** |  |  |  |  |                                                    | **CHASE_DB1** |  |  |  |  |  | **Params** | **Time (s)** |        Weight         |
 |------------|---------|--------------|--------------|--------------|--------------|--------------|---------|-------------|--------|--------------|--------------|----------------------------------------------------|-------------|--------------|--------|--------------|--------------|--------------|-----------|-------------|:---------------------:|
-|            |Acc | Sen | Spe | AUC | F<sub>1</sub> | IoU | Acc | Sen | Spe | AUC | F<sub>1</sub> | IoU                                    | Acc | Sen | Spe | AUC | F<sub>1</sub> | IoU | (M) | CPU/GPU ||
+|            |Acc | Sen | Pre | AUC | F<sub>1</sub> | IoU | Acc | Sen | Pre | AUC | F<sub>1</sub> | IoU                                    | Acc | Sen | Pre | AUC | F<sub>1</sub> | IoU | (M) | CPU/GPU ||
 | RPCANet| 96.87 | 82.81 | 81.91 | 97.56 | 82.15 | 69.74 | 96.61 | 77.08 | 77.71 | 95.68 | 77.15 | 62.82                                              | 97.11 | 80.88 | 75.46 | 95.49 | 78.00 | 64.00 | 0.680 | -/0.0217 | [weight](./result/VS) |
 | **RPCANet+ - S3** | 96.86 | 83.42 | 81.47 | 95.69 | 82.24<sub><font color="#C71585">+0.09</font></sub> | 69.86<sub><font color="#C71585">+0.12</font></sub> | 96.80 | 75.86 | 80.19 | 93.41 | 77.83<sub><font color="#C71585">+0.68</font></sub> | 63.71<sub><font color="#C71585">+0.89</font></sub> | 97.13 | 81.22 | 75.27 | 94.94 | 78.06<sub><font color="#C71585">+0.06</font></sub> | 64.09<sub><font color="#C71585">+0.09</font></sub> | 1.435 | -/0.0262 | [weight](./result/VS) |
 | **RPCANet+ - S6** |96.91 | 84.11 | 81.45 | 96.23 | 82.58<sub><font color="#C71585">+0.43</font></sub> | 70.35<sub><font color="#C71585">+0.61</font></sub> | 96.79 | 74.25 | 80.83 | 92.90 | 77.33<sub><font color="#C71585">+0.18</font></sub> | 63.04<sub><font color="#C71585">+0.22</font></sub> | 97.35 | 84.41 | 76.23 | 94.90 | 80.07<sub><font color="#C71585">+2.07</font></sub> | 66.81<sub><font color="#C71585">+2.81</font></sub> | 2.915 | -/0.0471 | [weight](./result/VS) |
@@ -261,15 +271,15 @@ If you have any problem, please do not hesitate to contact us via wufengyi98@163
 
 ## Citation
 ```
-@misc{wu2025rpcanet_pp,
-      title={RPCANet++: Deep Interpretable Robust PCA for Sparse Object Segmentation}, 
-      author={Fengyi Wu and Yimian Dai and Tianfang Zhang and Yixuan Ding and Jian Yang and Ming-Ming Cheng and Zhenming Peng},
-      year={2025},
-      eprint={2508.04190},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2508.04190}, 
-}
+@ARTICLE{11537388,
+  author={Wu, Fengyi and Dai, Yimian and Zhang, Tianfang and Ding, Yixuan and Yang, Jian and Cheng, Ming-Ming and Peng, Zhenming},
+  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence}, 
+  title={RPCANet$^{++}$: Deep Interpretable Robust PCA for Sparse Object Segmentation}, 
+  year={2026},
+  volume={48},
+  number={10},
+  pages={12420-12440},
+  doi={10.1109/TPAMI.2026.3697815}}
 ```
 ```
 @InProceedings{Wu_2024_WACV,
